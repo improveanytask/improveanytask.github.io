@@ -20,11 +20,9 @@ authors:
   - family-names: Luo
     given-names: Tinghui
   - family-names: Zhang
-    given-names: Yilin
+    given-names: YiLin
   - family-names: Wu
     given-names: Yuefeng
-  - family-names: Xu
-    given-names: Yijie
   - family-names: Wang
     given-names: Tianfu
   - family-names: Zhan
@@ -35,6 +33,10 @@ authors:
     given-names: Daoxin
   - family-names: Xu
     given-names: Zhe
+  - family-names: Zhao
+    given-names: Xuemin
+  - family-names: Zhu
+    given-names: Fengjie
   - family-names: Liu
     given-names: Jian
   - family-names: Xiong

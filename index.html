@@ -18,14 +18,15 @@
   <meta name="citation_author" content="Xiaoman Wang">
   <meta name="citation_author" content="Zhengwu Lei">
   <meta name="citation_author" content="Tinghui Luo">
-  <meta name="citation_author" content="Yilin Zhang">
+  <meta name="citation_author" content="YiLin Zhang">
   <meta name="citation_author" content="Yuefeng Wu">
-  <meta name="citation_author" content="Yijie Xu">
   <meta name="citation_author" content="Tianfu Wang">
   <meta name="citation_author" content="Qingyuan Zhan">
   <meta name="citation_author" content="Ye Guo">
   <meta name="citation_author" content="Daoxin Zhang">
   <meta name="citation_author" content="Zhe Xu">
+  <meta name="citation_author" content="Xuemin Zhao">
+  <meta name="citation_author" content="Fengjie Zhu">
   <meta name="citation_author" content="Jian Liu">
   <meta name="citation_author" content="Hui Xiong">
   <meta name="citation_publication_date" content="2026/10/05">
@@ -48,14 +49,15 @@
       {"@type":"Person","name":"Xiaoman Wang"},
       {"@type":"Person","name":"Zhengwu Lei"},
       {"@type":"Person","name":"Tinghui Luo"},
-      {"@type":"Person","name":"Yilin Zhang"},
+      {"@type":"Person","name":"YiLin Zhang"},
       {"@type":"Person","name":"Yuefeng Wu"},
-      {"@type":"Person","name":"Yijie Xu"},
       {"@type":"Person","name":"Tianfu Wang"},
       {"@type":"Person","name":"Qingyuan Zhan"},
       {"@type":"Person","name":"Ye Guo"},
       {"@type":"Person","name":"Daoxin Zhang"},
       {"@type":"Person","name":"Zhe Xu"},
+      {"@type":"Person","name":"Xuemin Zhao"},
+      {"@type":"Person","name":"Fengjie Zhu"},
       {"@type":"Person","name":"Jian Liu"},
       {"@type":"Person","name":"Hui Xiong"}
     ],
@@ -90,14 +92,15 @@
           <span>Xiaoman Wang<sup>4,*</sup></span>
           <span>Zhengwu Lei<sup>3,5</sup></span>
           <span>Tinghui Luo<sup>3,5</sup></span>
-          <span>Yilin Zhang<sup>3</sup></span>
+          <span>YiLin Zhang<sup>3</sup></span>
           <span>Yuefeng Wu<sup>3,6</sup></span>
-          <span>Yijie Xu<sup>1</sup></span>
           <span>Tianfu Wang<sup>1</sup></span>
           <span>Qingyuan Zhan<sup>3</sup></span>
           <span>Ye Guo<sup>3</sup></span>
           <span>Daoxin Zhang<sup>3</sup></span>
           <span>Zhe Xu<sup>3</sup></span>
+          <span>Xuemin Zhao</span>
+          <span>Fengjie Zhu</span>
           <span>Jian Liu<sup>3,†</sup></span>
           <span>Hui Xiong<sup>1,2,†</sup></span>
         </div>
@@ -124,16 +127,16 @@
       </div>
 
       <div class="headline-stats" aria-label="Headline results">
-        <div><strong>11</strong><span>benchmarks</span></div>
-        <div><strong>+18.29</strong><span>Base mean gain</span></div>
-        <div><strong>+11.97</strong><span>Instruct mean gain</span></div>
+        <div><strong>13</strong><span>benchmarks</span></div>
+        <div><strong>+17.45</strong><span>Base mean gain (pp)</span></div>
+        <div><strong>+11.33</strong><span>Instruct mean gain (pp)</span></div>
         <div><strong>24 h</strong><span>budget per optimization</span></div>
       </div>
 
       <figure class="hero-figure">
-        <img src="assets/teaser-paper-final.png" alt="Performance comparison across eleven benchmarks in five capability domains.">
+        <img src="assets/teaser-paper-final.png" alt="Original Qwen3.5-4B-Base, Codex, Claude Code, FT-Agent, and ImproveAnyTask on 13 benchmarks.">
         <figcaption>
-          Qwen3.5-4B-Base results across five domains. ImproveAnyTask improves all 11 tasks,
+          Qwen3.5-4B-Base improves on all 13 benchmarks across six capability domains,
           with a maximum gain of 41.96 percentage points on LiveCodeBench v6.
         </figcaption>
       </figure>
@@ -153,12 +156,12 @@
         <article>
           <span class="step-number">01</span>
           <h3>Error Attribution</h3>
-          <p>Combines aggregate metrics with individual failures to identify the highest-impact problem.</p>
+          <p>Checks uncertain diagnoses on failed examples and prioritizes problems by how much of the task score can be recovered.</p>
         </article>
         <article>
           <span class="step-number">02</span>
           <h3>Update Direction</h3>
-          <p>Compares research-backed strategies by expected gain, applicability, and reproduction difficulty.</p>
+          <p>Compares feasible strategies using gradient probes on the current checkpoint to estimate which errors each strategy could fix and which capabilities it could weaken.</p>
         </article>
         <article>
           <span class="step-number">03</span>
@@ -178,8 +181,7 @@
         <p class="eyebrow">Main results</p>
         <h2>Broad gains under the same budget</h2>
         <p>
-          We evaluate Base and Instruct models on knowledge, reasoning, instruction following,
-          coding, tool use, and general-agent tasks.
+          With up to 24 hours and compute equivalent to eight H20 GPUs per run, the mean score rises from 34.46% to 51.91% on Qwen3.5-4B-Base and from 46.38% to 57.71% on Qwen3.5-4B-Instruct.
         </p>
       </div>
 
@@ -187,18 +189,75 @@
         <article>
           <strong>+41.96</strong>
           <h3>Largest improvement</h3>
-          <p>LiveCodeBench v6 on Qwen3.5-4B-Base.</p>
+          <p>Percentage points on LiveCodeBench v6, from 19.64% to 61.60% on Base.</p>
         </article>
         <article>
-          <strong>5</strong>
-          <h3>Capability domains</h3>
-          <p>Knowledge, reasoning, instruction following, coding, and agents.</p>
+          <strong>11 / 13</strong>
+          <h3>Benchmarks led</h3>
+          <p>ImproveAnyTask scores highest on 11 benchmarks for each initialization. FT-Agent has the highest baseline average.</p>
         </article>
         <article>
-          <strong>2</strong>
-          <h3>Model initializations</h3>
-          <p>Qwen3.5-4B-Base and Qwen3.5-4B-Instruct.</p>
+          <strong>12 / 13</strong>
+          <h3>Instruct benchmarks improved</h3>
+          <p>SuperGPQA is the sole decline, from 49.78% to 47.77%. Both models improve on SimpleVQA and MedXpertQA-MM.</p>
         </article>
+      </div>
+      <div class="benchmark-tables">
+        <h3>Scores by benchmark</h3>
+        <p>Scores are test-set percentages averaged over two independent runs. Bold marks the best score in each row. Gains are percentage-point changes from the original checkpoint.</p>
+        <details name="result-model" open>
+          <summary>Qwen3.5-4B-Base</summary>
+          <div class="table-scroll" role="region" aria-label="Qwen3.5-4B-Base benchmark scores" tabindex="0">
+            <table aria-label="Qwen3.5-4B-Base results">
+              <thead><tr><th scope="col">Benchmark</th><th scope="col">Original</th><th scope="col">Codex</th><th scope="col">Claude Code</th><th scope="col">FT-Agent</th><th scope="col">ImproveAnyTask</th><th scope="col">Ours − Original (pp)</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">MMLU-Pro</th><td>52.41</td><td>53.53</td><td>52.27</td><td>59.09</td><td><strong>59.85</strong></td><td>+7.44</td></tr>
+                <tr><th scope="row">SuperGPQA</th><td>32.10</td><td>33.97</td><td>38.79</td><td>43.60</td><td><strong>47.58</strong></td><td>+15.48</td></tr>
+                <tr><th scope="row">GPQA-Diamond</th><td>47.02</td><td>45.23</td><td>51.78</td><td>54.76</td><td><strong>69.64</strong></td><td>+22.61</td></tr>
+                <tr><th scope="row">MATH-500</th><td>50.11</td><td>52.47</td><td>55.29</td><td>66.58</td><td><strong>71.52</strong></td><td>+21.41</td></tr>
+                <tr><th scope="row">AIME 2025</th><td>56.00</td><td>52.80</td><td>55.60</td><td><strong>71.60</strong></td><td>60.80</td><td>+4.80</td></tr>
+                <tr><th scope="row">IFEval</th><td>66.66</td><td>74.29</td><td>69.49</td><td><strong>74.72</strong></td><td>74.50</td><td>+7.84</td></tr>
+                <tr><th scope="row">IFBench</th><td>27.45</td><td>34.11</td><td>32.54</td><td>41.56</td><td><strong>50.19</strong></td><td>+22.74</td></tr>
+                <tr><th scope="row">LiveCodeBench v6</th><td>19.64</td><td>34.59</td><td>42.63</td><td>37.77</td><td><strong>61.60</strong></td><td>+41.96</td></tr>
+                <tr><th scope="row">Terminal-Bench 2.0</th><td>0.00</td><td>4.00</td><td>5.33</td><td>8.66</td><td><strong>12.00</strong></td><td>+12.00</td></tr>
+                <tr><th scope="row">BFCL-V4<sup>†</sup></th><td>20.26</td><td>30.11</td><td>25.05</td><td>30.65</td><td><strong>35.17</strong></td><td>+14.91</td></tr>
+                <tr><th scope="row">TAU2-Bench</th><td>3.27</td><td>24.47</td><td>21.20</td><td>18.78</td><td><strong>34.15</strong></td><td>+30.87</td></tr>
+                <tr><th scope="row">SimpleVQA</th><td>42.06</td><td>46.19</td><td>48.40</td><td>49.68</td><td><strong>53.19</strong></td><td>+11.12</td></tr>
+                <tr><th scope="row">MedXpertQA-MM</th><td>31.00</td><td>34.58</td><td>38.08</td><td>34.88</td><td><strong>44.70</strong></td><td>+13.70</td></tr>
+              </tbody>
+              <tfoot>
+                <tr><th scope="row">Overall Average</th><td>34.46</td><td>40.03</td><td>41.27</td><td>45.56</td><td><strong>51.91</strong></td><td>+17.45</td></tr>
+              </tfoot>
+            </table>
+          </div>
+        </details>
+        <details name="result-model">
+          <summary>Qwen3.5-4B-Instruct</summary>
+          <div class="table-scroll" role="region" aria-label="Qwen3.5-4B-Instruct benchmark scores" tabindex="0">
+            <table aria-label="Qwen3.5-4B-Instruct results">
+              <thead><tr><th scope="col">Benchmark</th><th scope="col">Original</th><th scope="col">Codex</th><th scope="col">Claude Code</th><th scope="col">FT-Agent</th><th scope="col">ImproveAnyTask</th><th scope="col">Ours − Original (pp)</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">MMLU-Pro</th><td>58.66</td><td>53.41</td><td>57.27</td><td>65.26</td><td><strong>69.33</strong></td><td>+10.66</td></tr>
+                <tr><th scope="row">SuperGPQA</th><td>49.78</td><td>49.54</td><td>47.04</td><td><strong>54.43</strong></td><td>47.77</td><td>−2.00</td></tr>
+                <tr><th scope="row">GPQA-Diamond</th><td>75.59</td><td>73.21</td><td>78.57</td><td>69.64</td><td><strong>80.35</strong></td><td>+4.76</td></tr>
+                <tr><th scope="row">MATH-500</th><td>51.29</td><td>56.00</td><td>57.41</td><td>61.52</td><td><strong>63.52</strong></td><td>+12.23</td></tr>
+                <tr><th scope="row">AIME 2025</th><td>40.00</td><td>44.40</td><td>56.40</td><td>50.80</td><td><strong>63.60</strong></td><td>+23.60</td></tr>
+                <tr><th scope="row">IFEval</th><td>82.78</td><td>83.44</td><td>80.61</td><td><strong>85.18</strong></td><td>83.66</td><td>+0.87</td></tr>
+                <tr><th scope="row">IFBench</th><td>32.94</td><td>35.68</td><td>36.07</td><td>42.54</td><td><strong>54.50</strong></td><td>+21.56</td></tr>
+                <tr><th scope="row">LiveCodeBench v6</th><td>11.49</td><td>24.77</td><td>22.43</td><td>17.96</td><td><strong>40.62</strong></td><td>+29.12</td></tr>
+                <tr><th scope="row">Terminal-Bench 2.0</th><td>10.66</td><td>13.33</td><td>14.66</td><td>14.00</td><td><strong>21.33</strong></td><td>+10.66</td></tr>
+                <tr><th scope="row">BFCL-V4<sup>†</sup></th><td>66.73</td><td>70.76</td><td>69.60</td><td>70.52</td><td><strong>78.33</strong></td><td>+11.60</td></tr>
+                <tr><th scope="row">TAU2-Bench</th><td>36.68</td><td>39.21</td><td>40.25</td><td>43.89</td><td><strong>44.94</strong></td><td>+8.25</td></tr>
+                <tr><th scope="row">SimpleVQA</th><td>43.40</td><td>46.31</td><td>42.21</td><td>45.46</td><td><strong>51.88</strong></td><td>+8.48</td></tr>
+                <tr><th scope="row">MedXpertQA-MM</th><td>42.91</td><td>41.50</td><td>46.20</td><td>44.76</td><td><strong>50.41</strong></td><td>+7.50</td></tr>
+              </tbody>
+              <tfoot>
+                <tr><th scope="row">Overall Average</th><td>46.38</td><td>48.58</td><td>49.90</td><td>51.23</td><td><strong>57.71</strong></td><td>+11.33</td></tr>
+              </tfoot>
+            </table>
+          </div>
+        </details>
+        <p class="table-note"><sup>†</sup> BFCL-V4 excludes Web Search and reweights the remaining categories. AIME 2025 averages five responses per test question. SimpleVQA uses Claude Opus 4.6 for grading.</p>
       </div>
     </section>
 
@@ -207,8 +266,7 @@
         <p class="eyebrow">Optimization analysis</p>
         <h2>Iterative gains, recovery, and module effects</h2>
         <p>
-          Extended optimization records both successful updates and regressions, while ablations
-          replace each major module with a basic alternative.
+          Across six Instruct benchmarks, the full harness averages 58.99%, up from 47.38%. Replacing Error Attribution, Update Direction, or Execution-Guided Refinement yields 51.87%, 53.94%, and 49.78%, respectively.
         </p>
       </div>
 
@@ -216,13 +274,13 @@
         <figure>
           <img src="assets/ifeval-trajectory.png" alt="IFEval optimization trajectory over a 100-hour equivalent compute budget.">
           <figcaption>
-            IFEval over a 100-hour equivalent budget. The trajectory reaches 85.21% before rejecting a weaker final candidate.
+            IFEval Base reaches 74.50% within 24 hours and peaks at 85.18% at checkpoint 7. The final checkpoint scores 83.00%.
           </figcaption>
         </figure>
         <figure>
           <img src="assets/ablation.png" alt="Ablation trajectories for MMLU-Pro and MATH-500.">
           <figcaption>
-            MMLU-Pro and MATH-500 trajectories. Replacing any major module reduces the final improvement.
+            On MMLU-Pro and MATH-500, the full Instruct harness reaches 69.33% and 63.52%, respectively. All three module ablations finish lower.
           </figcaption>
         </figure>
       </div>

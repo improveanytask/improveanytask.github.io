@@ -340,6 +340,64 @@ h3 {
   font-size: 40px;
 }
 
+.benchmark-tables {
+  margin-top: 36px;
+}
+
+.benchmark-tables p {
+  max-width: 78ch;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.benchmark-tables details {
+  border-top: 1px solid var(--line);
+}
+
+.benchmark-tables summary {
+  padding: 12px 0;
+  color: var(--blue-dark);
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  margin-bottom: 12px;
+}
+
+.benchmark-tables table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.benchmark-tables :is(th, td) {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: right;
+}
+
+.benchmark-tables tr > :first-child {
+  text-align: left;
+}
+
+.benchmark-tables tbody th {
+  font-weight: 500;
+}
+
+.benchmark-tables thead,
+.benchmark-tables tfoot {
+  background: var(--soft);
+}
+
+.benchmark-tables .table-note {
+  margin: 16px 0 0;
+  font-size: 13px;
+}
+
 .analysis-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
